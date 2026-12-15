@@ -1,4 +1,4 @@
-package se.yrgo.theater.services
+package se.yrgo.theater.service
 
 import org.springframework.stereotype.Service
 import se.yrgo.theater.domain.Seat
