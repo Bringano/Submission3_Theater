@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Theater Booking</title>
+</head>
+<body>
+
+<h1>Theater Booking</h1>
+<h2>Seat availability</h2>
+
+<form th:action="@{/checkAvailability}"
+      th:object="${bean}"
+      method="POST">
+
+    <p>
+        Check if seat number
+
+        <select th:field="*{selectedSeatNum}">
+            <option th:each="n : *{seatNums}"
+                    th:value="${n}"
+                    th:text="${n}">
+            </option>
+        </select>
+
+        in row
+
+        <select th:field="*{selectedSeatRow}">
+            <option th:each="r : *{seatRows}"
+                    th:value="${r}"
+                    th:text="${r}">
+            </option>
+        </select>
+
+        is available
+
+        <input type="submit" value="Check availability"/>
+    </p>
+
+    <p th:text="*{result}"></p>
+
+</form>
+
+</body>
+</html>
